@@ -1,0 +1,420 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ja">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <meta http-equiv="Content-Script-Type" content="text/javascript">
+  <meta name="keywords"
+    content="Aoki,Atsushi,Java,Python,Smalltalk,Smalltalker,Program,Programmer,Object,Oriented,Programming">
+  <meta name="description" content="KBH2025のホームページ">
+  <meta name="author" content="AOKI Atsushi">
+  <link rev="made" href="index.html">
+  <link rel="index" href="index.html">
+  <style type="text/css">
+    <!--
+    body {
+      background-color: #ffffff;
+      margin: 20px;
+      padding: 10px;
+      font-family: serif;
+      font-size: 10pt;
+    }
+
+    a {
+      text-decoration: underline;
+      color: #000000;
+    }
+
+    a:link {
+      background-color: #ffddbb;
+    }
+
+    a:visited {
+      background-color: #ccffcc;
+    }
+
+    a:hover {
+      background-color: #dddddd;
+    }
+
+    a:active {
+      background-color: #dddddd;
+    }
+
+    div.belt {
+      background-color: #eeeeee;
+      padding: 0px 4px;
+    }
+
+    div.belt-yellow {
+      background-color: #ffffcc;
+      padding: 0px 4px;
+    }
+
+    div.belt-blue {
+      background-color: #ddeeff;
+      padding: 0px 4px;
+    }
+
+    div.right-small {
+      text-align: right;
+      font-size: 8pt;
+    }
+
+    img.border {
+      border-width: 1px;
+      border-color: #000000;
+      vertical-align: middle;
+    }
+
+    img.borderless {
+      border-width: 0px;
+      vertical-align: middle;
+    }
+
+    img.expression {
+      border-width: 0px;
+      vertical-align: middle;
+      padding: 4px 2px;
+    }
+
+    p.belt {
+      background-color: #ffeedd;
+      padding: 4px 8px;
+    }
+
+    p.belt-blue {
+      background-color: #ddeeff;
+      padding: 4px 8px;
+    }
+
+    pre.belt {
+      background-color: #ddeeff;
+      padding: 4px 8px;
+    }
+
+    pre.belt-yellow {
+      background-color: #ffffcc;
+      padding: 4px 8px;
+    }
+
+    table {
+      border-style: solid;
+      border-width: 0px;
+      border-color: #000000;
+      font-family: serif;
+      font-size: 10pt;
+    }
+
+    table.profile {
+      border-style: solid;
+      border-width: 0px;
+      border-color: #000000;
+      font-family: serif;
+      font-size: 10pt;
+      margin-top: 8px;
+      margin-left: 8px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+
+    table.belt {
+      border-style: solid;
+      border-width: 0px;
+      border-color: #000000;
+      background-color: #ffeedd;
+      padding: 0px 0px;
+      width: 100%;
+    }
+
+    table.content {
+      border-style: solid;
+      border-width: 0px;
+      border-color: #000000;
+      padding: 2px 4px;
+    }
+
+    table.font-fixed {
+      border-style: solid;
+      border-width: 0px;
+      border-color: #000000;
+      padding: 2px 4px;
+      font-family: monospace;
+    }
+
+    table.nest {
+      border-style: solid;
+      border-width: 0px;
+      border-color: #000000;
+      padding: 0px 0px;
+    }
+
+    td {
+      padding: 0px 0px;
+      vertical-align: middle;
+    }
+
+    td.center {
+      text-align: center;
+    }
+
+    td.center-half {
+      text-align: center;
+      width: 50%;
+      font-size: 8pt;
+    }
+
+    td.center-small {
+      text-align: center;
+      font-size: 8pt;
+      padding: 0px 4px;
+    }
+
+    td.center-small-nopadding {
+      text-align: center;
+      font-size: 8pt;
+      padding: 0px 0px;
+    }
+
+    td.center-white {
+      text-align: center;
+      background-color: #ffffff;
+    }
+
+    td.center-small-white {
+      text-align: center;
+      font-size: 8pt;
+      background-color: #ffffff;
+    }
+
+    td.center-border1 {
+      text-align: center;
+      vertical-align: middle;
+      empty-cells: show;
+      border-style: solid;
+      border-width: 1px;
+      border-color: #ffc080;
+      width: 22px;
+      height: 22px;
+    }
+
+    td.left-small {
+      text-align: left;
+      font-size: 8pt;
+      padding: 0px 4px;
+    }
+
+    td.left-small-white {
+      text-align: left;
+      font-size: 8pt;
+      padding: 0px 4px;
+      background-color: #ffffff;
+    }
+
+    td.right-small {
+      text-align: right;
+      font-size: 8pt;
+      padding: 0px 4px;
+    }
+
+    td.right-small-white {
+      text-align: right;
+      font-size: 8pt;
+      padding: 0px 4px;
+      background-color: #ffffff;
+    }
+
+    th {
+      padding: 0px 0px;
+      vertical-align: middle;
+    }
+
+    #menu {
+      margin: 0px 0px 0px 0px;
+      padding: 0px;
+      height: 32px;
+    }
+
+    #menu ul {
+      margin: 0px;
+      padding: 0px;
+      list-style: none;
+      text-align: center;
+      clear: both;
+    }
+
+    #menu li {
+      margin: 0px 5px 0px 0px;
+      padding: 1px;
+      float: left;
+    }
+
+    #menu a {
+      display: block;
+      padding: 2px 4px;
+      text-decoration: none;
+      margin: 0px;
+      font-weight: bold;
+      background: #FFFFFF;
+      color: #333333;
+      border: 1px solid #666666;
+    }
+
+    #menu a:hover {
+      display: block;
+      padding: 2px 4px;
+      border-bottom: 1px solid #000000;
+      text-decoration: none;
+      background: #FFCC66;
+    }
+
+    #menu .current {
+      background-color: #F45F57;
+      font-weight: bold;
+      color: #FFFFFF;
+      border: 1px solid #333333;
+    }
+
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      padding: 0px 0;
+      color: #333;
+    }
+    -->
+  </style>
+  <title>「FamLog」開発プロジェクト　要求仕様書</title>
+</head>
+
+<body>
+  <div id="menu">
+    <ul>
+      <li><a href="../index.html">ホーム</a></li>
+      <li><a href="index.html" class="current">要求仕様書</a></li>
+      <li><a href="../DevelopmentPlan/index.html">開発計画書</a></li>
+      <li><a href="../BasicDesign/index.html">基本設計書</a></li>
+      <li><a href="../DetailDesign/index.html">詳細設計書</a></li>
+      <li><a href="../TestSpecification/index.html">テスト仕様書</a></li>
+      <li><a href="../TestResult/index.html">テスト結果</a></li>
+      <li><a href="../DevelopmentResult/index.html">開発実績</a></li>
+      <li><a href="../Program/index.html">プログラム</a></li>
+    </ul>
+  </div>
+  <br>
+  <hr>
+  <h2>プロジェクト演習「FamLog」要求仕様書</h2>
+  <ul>
+    <li><a href="#ProjectObjective">プロジェクトの目的</a></li>
+    <li><a href="#Deliverables">成果物</a></li>
+    <li><a href="#Tasks">タスク</a></li>
+    <li><a href="#ProjectPeriod">プロジェクト期間</a></li>
+    <li><a href="#Roles">役割と責任</a></li>
+  </ul>
+  <div class="belt">
+    <h3><a name="ProjectObjective">プロジェクトの目的</a></h3>
+  </div>
+  <p>本プロジェクトの目的は、家族のポジティブな瞬間を「GitHubのワークフロー」に見立てて記録・可視化することで、家族間のコミュニケーションを温かく、より豊かなものに変えることです。MVP（Minimum Viable
+    Product）として、ユーザーが日々の頑張りを記録し、家族がそれを承認し、共有できるモバイルアプリケーションを開発します。</p>
+  <div class="belt">
+    <h3><a name="Deliverables">成果物</a></h3>
+  </div>
+  <p>プロジェクト完了時に納品される主要な成果物は以下の通りです。</p>
+  <ul>
+    <li><b>ソースコード:</b> GitHub上で管理される、本プロジェクトのすべてのソースコード。</li>
+    <li><b>iOSアプリケーション:</b> App Storeに公開可能な、iOSアプリ。</li>
+    <li><b>技術ドキュメント:</b> アプリの技術的な設計、仕様、テスト計画などをまとめたドキュメント。</li>
+  </ul>
+  <div class="belt">
+    <h3><a name="Tasks">タスク</a></h3>
+  </div>
+  <p>プロジェクトを遂行するために必要なタスクは以下の通りである。</p>
+  <ul>
+    <li>要件定義</li>
+    <li>UI/UXデザイン</li>
+    <li>フロントエンド開発（iOSアプリ）</li>
+    <li>バックエンド開発（データベース、APIなど）</li>
+    <li>テスト（単体、結合、受け入れ）</li>
+  </ul>
+  <div class="belt">
+    <h3><a name="ProjectPeriod">プロジェクト期間</a></h3>
+  </div>
+  <p>本プロジェクトの期間は、合計6人日とする。具体的なスケジュールは開発計画書に記載する。</p>
+  <div class="belt">
+    <h3><a name="Roles">役割と責任</a></h3>
+  </div>
+  <p>プロジェクトにおける主な役割と責任は以下の通りである。</p>
+  <ul>
+    <li><b>プロダクトマネージャー:</b> プロジェクト全体の管理、タスクの進捗追跡、クライアントとのコミュニケーション。</li>
+    <li><b>デザイナー:</b> UI/UXデザインの作成、プロトタイプの作成、ユーザーテストの実施。</li>
+    <li><b>開発者:</b> フロントエンドとバックエンドのコーディング、テストの実行、デプロイメントの準備。</li>
+  </ul>
+  <hr>
+  <div class="belt">
+    <h3><a name="Roles">開発方針</a></h3>
+  </div>
+  <p>プロジェクトにおける主な開発の方針は以下の通りである。</p>
+  <h3>全体フェーズ（ウォーターフォール）</h3>
+  <p>プロジェクトの初期段階と最終段階は、計画的かつ段階的に進めます。</p>
+  <ul>
+    <li><b>フェーズ1:</b>計画と設計 <br>
+      <p>SOW（作業範囲記述書）</p>
+      <p>WBS（作業分解構造）</p>
+      <p>ワイヤーフレーム（画面設計）</p>
+      <p>技術スタックの選定</p>
+    </li>
+    <li><b>フェーズ2:</b>実装</li>
+    <p>WBSで定義した各タスクをアジャイル開発で進めます。</p>
+    <li><b>フェーズ3:</b>テストとデプロイ</li>
+    <p>最終的な結合テスト、E2Eテスト、そして（可能であれば）App Storeへのデプロイを行います。</p>
+  </ul>
+
+  <h3>実装フェーズ（アジャイル：スクラム）</h3>
+  <p>実装フェーズでは、アジャイル開発のフレームワークであるスクラムを適用します。これにより、変更に柔軟に対応し、迅速なフィードバックループを確立します。</p>
+  <ul>
+    <li><b>プロダクトバックログの作成:</b> <br>
+      <p>SOWとWBSで定義したタスクを**「プロダクトバックログ」**としてリスト化します。これは、今後実装する機能の全リストです。</p>
+      <p>各タスクには、優先順位と推定される作業量（例：Tシャツサイズ：S, M, L）を割り当てます。</p>
+    </li>
+    <li><b>スプリント計画ミーティング:</b></li>
+    <p>スプリントの初日に、バックログから最も優先度の高いタスクを選び、スプリント内で完了させる目標を立てます。</p>
+    <li><b>デイリースクラム:</b></li>
+    <p>毎朝、15分程度の短いミーティングを行います。</p>
+    <p>各参加者は、以下の3つの質問に答えます。
+      <br>昨日、何をしたか？
+      <br>今日、何をするか？
+      <br>何か障害（ブロッカー）はあるか？
+    <li><b>スプリントレビュー:</b></li>
+    <p>スプリントの最終日に、完了した機能をデモします。</p>
+    <p>これにより、進捗を確認し、フィードバックを得られます。</p>
+    <li><b>スプリントレトロスペクティブ:</b></li>
+    <p>スプリントレビュー後に行います。</p>
+    <p>「うまくいったこと」「改善すべきこと」「次スプリントで試すこと」を話し合い、プロセスを継続的に改善します。</p>
+  </ul>
+
+  <hr>
+  <div class="site-footer">
+      <div class="left-small">
+        <div id="date">
+          <script type="text/javascript">
+            <!-- 
+              clock();
+                function clock() {
+                var JST = new Date();
+                var date = document.getElementById("date");
+                date.innerHTML =
+                JST.toLocaleDateString() + " " + JST.toLocaleTimeString();}
+                setInterval("clock()", 1000); 
+            -->
+          </script>
+        </div>
+      </div>
+      <div class="right-small">
+        Copyright KBHVol.7 Team-05, Updated: 2025/08/23 (Created: 2025/08/23)
+      </div>
+    </div>
+</body>
+
+</html>
